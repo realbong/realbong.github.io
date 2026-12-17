@@ -1,0 +1,30 @@
+name: SEO Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0 * * 1' # Monday 09:30 KST
+
+permissions:
+  contents: read
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Run SEO Audit
+        uses: nurkamol/seo-audit@df6a85f0be6d6af4057dec2097c1e1a5309b4625 # v1
+        with:
+          url: https://realbong.github.io/sitemap-index.xml
+          fail-on: never
+          verbose: 'true'
+
+      - name: Upload SEO report
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-report
+          path: |
+            seo-audit.html
+            seo-audit.json
+          if-no-files-found: error
